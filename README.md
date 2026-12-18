@@ -9,12 +9,12 @@
 1. 增强了末地烛的照明。
 2. 优化了蜡烛点燃后的效果。
 
-A realistic shader pack for Minecraft Java Edition 26.3, published by **Hoshiori Covenant**.
+A realistic shader pack for Minecraft Java Edition 26.3 and later, published by **Hoshiori Covenant**.
 
 **Changelog — v1.1.0-alpha.1**
 
-1. End rods now shine brighter and cast a warm white glow with a hint of orange.
-2. Lit candles now give off a warm, gently flickering glow. This applies to undyed candles, all 16 dyed variants, and candles on cakes.
+1. Increased the brightness of end rods.
+2. Improved the glow of lit candles.
 
 ## 安装与使用
 
