@@ -2,7 +2,7 @@
 
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC_BY--NC--SA_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
-由 **Hoshiori Covenant** 发布的写实风格 Minecraft 着色器包，适用于 Minecraft Java 版 26.3及以后版本。
+由 **Hoshiori Covenant** 发布的写实风格 Minecraft 着色器包，适用于 Minecraft Java 1.20.3~26.3版本。
 
 NoraShaders is a realistic shader pack for Minecraft Java Edition 26.3 and later, published by **Hoshiori Covenant**.
 
