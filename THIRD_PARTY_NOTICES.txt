@@ -1,0 +1,178 @@
+NoraShaders - Third-Party Notices & Attributions
+第三方许可、归属与技术参考声明
+=======================================================================
+
+本文件用于记录 NoraShaders 中包含、改编或与公开实现、公开算法相近的
+第三方代码、参考实现及数学公式出处。出于审慎与合规原则，以下一并列出
+所有已知相似实现与参考来源。
+
+本文件第一部分所列附带独立开源许可的第三方代码或参考实现，在其适用范围
+内保留各自原作者的版权声明与原始许可条款，不受 LICENSE 文件中
+CC BY-NC-SA 4.0 协议的限制。列入本文件旨在充分尊重原作者并履行潜在
+署名及许可附带义务，不代表超出各条目说明范围的权利主张。
+
+This file documents third-party code, reference implementations, and
+published algorithms included in, adapted for, or closely resembling
+implementations in NoraShaders. In the interest of transparency and
+compliance, all identified similar implementations and public technical
+references are listed below.
+
+Where third-party code under separate open-source licenses applies in
+Part 1, such code retains its original copyright notices and license
+terms and is not governed by the CC BY-NC-SA 4.0 terms in LICENSE.
+
+
+=======================================================================
+Part 1: Third-Party & Open-Source Reference Implementations
+第一部分：第三方与公开参考实现（附许可文本）
+=======================================================================
+
+-----------------------------------------------------------------------
+1. Hash without Sine (hash33 / hash12)
+-----------------------------------------------------------------------
+- Author / Copyright : Copyright (c) 2014 David Hoskins
+- Source             : https://www.shadertoy.com/view/4djSRW
+- Local files        : shaders/lib/rain.glsl (dropHash, lines 5-9)
+                       shaders/lib/common.glsl (hash12, lines 48-52)
+- License            : MIT License
+- Notes              : dropHash matches the arithmetic sequence of
+                       hash33; hash12 follows the same structure with a
+                       3-component initial scaling vector
+                       vec3(0.1031, 0.1030, 0.0973).
+                       （dropHash 与 hash33 运算序列一致；hash12 结构
+                       相同，首步改为三分量缩放向量。）
+
+MIT License:
+
+Copyright (c) 2014 David Hoskins
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be included
+in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+-----------------------------------------------------------------------
+2. FXAA Edge Filtering Reference (glsl-fxaa / webgl-meincraft)
+-----------------------------------------------------------------------
+- Author / Copyright : Copyright (c) 2011 by Armin Ronacher
+                       (packaged for glslify by Matt DesLauriers;
+                       FXAA algorithm originally introduced by
+                       Timothy Lottes / NVIDIA)
+- Source             : https://github.com/mattdesl/glsl-fxaa
+                       https://github.com/mitsuhiko/webgl-meincraft
+- Local files        : shaders/program/final.fsh.glsl
+                       (resolveEdges, lines 42-48)
+- License            : BSD 3-Clause License
+- Notes              : Shares a similar two-tap edge-filtering and
+                       luma-range fallback flow with glsl-fxaa; local
+                       code includes a low-contrast early exit, a max
+                       direction clamp of 4.0, and a 0.83 blend with
+                       the center pixel. Included with the BSD 3-Clause
+                       notice out of an abundance of caution.
+                       （两级边缘采样与亮度越界回退流程与 glsl-fxaa
+                       相近；本地另有低对比度早退、最大方向步幅限制为
+                       4.0 及 0.83 中心混合。为审慎合规，附此声明。）
+
+BSD 3-Clause License:
+
+Copyright (c) 2011 by Armin Ronacher.
+Some rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+* Redistributions of source code must retain the above copyright notice,
+  this list of conditions and the following disclaimer.
+
+* Redistributions in binary form must reproduce the above copyright
+  notice, this list of conditions and the following disclaimer in the
+  documentation and/or other materials provided with the distribution.
+
+* The names of the contributors may not be used to endorse or promote
+  products derived from this software without specific prior written
+  permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS
+IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED
+TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED
+TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+-----------------------------------------------------------------------
+3. ACES Filmic Tone Mapping Rational Fit Form
+-----------------------------------------------------------------------
+- Author             : Krzysztof Narkowicz (2016)
+- Source             : https://knarkowicz.wordpress.com/2016/01/06/aces-filmic-tone-mapping-curve/
+- Local files        : shaders/program/final.fsh.glsl
+                       (film, lines 61-69)
+- License            : Original blog snippet offered by the author under
+                       CC0 1.0 Universal (Public Domain) or MIT License
+- Notes              : Uses the same quadratic rational curve form
+                       x*(a*x + b) / (x*(c*x + d) + e), with five
+                       different custom-fitted coefficients
+                       (2.26, 0.11, 2.18, 0.67, 0.21) plus highlight
+                       desaturation, saturation adjustment, and gamma
+                       encoding. Recorded here under the CC0 1.0 option
+                       with attribution to the original publication.
+                       （采用相同的二次有理拟合形式，但五个系数均为本
+                       项目自定参数，并增加了高亮去饱和、饱和度与伽马
+                       处理。原作者对原示例提供 CC0 1.0 / MIT 选项，
+                       此处按 CC0 1.0 记录并致谢出处。）
+
+
+=======================================================================
+Part 2: Public Algorithms, Mathematical Constants & Acknowledgements
+第二部分：公开算法公式、数学常数与技术致谢
+=======================================================================
+
+-----------------------------------------------------------------------
+4. Interleaved Gradient Noise (IGN)
+-----------------------------------------------------------------------
+- Author             : Jorge Jimenez (SIGGRAPH 2014)
+- Source             : "Next Generation Post Processing in Call of Duty:
+                       Advanced Warfare", SIGGRAPH 2014
+                       https://www.iryoku.com/next-generation-post-processing-in-call-of-duty-advanced-warfare/
+                       (see also: https://blog.demofox.org/2022/01/01/interleaved-gradient-noise-a-different-kind-of-low-discrepancy-sequence/)
+- Local files        : shaders/lib/common.glsl (dither, line 60)
+- Notes              : Implements the published Interleaved Gradient
+                       Noise mathematical formula and constants
+                       (52.9829189, 0.06711056, 0.00583715).
+                       （实现公开的 IGN 数学公式与常数。）
+
+
+-----------------------------------------------------------------------
+5. 3x3 Orthogonal Rotation Matrix for Procedural Noise / Clouds
+-----------------------------------------------------------------------
+- Attribution        : Common 3x3 orthogonal rotation matrix widely used
+                       in procedural noise and volumetric cloud FBM
+                       shaders (popularized by Inigo Quilez and Shadertoy
+                       community examples)
+- Reference          : https://qiita.com/edo_m18/items/cbba0cc4e33a5aa3be55
+- Local files        : shaders/lib/sky.glsl (tumble, line 16)
+- Notes              : Uses the 3x3 orthogonal rotation constants
+                       mat3(0.0, 0.8, 0.6, -0.8, 0.36, -0.48,
+                       -0.6, -0.48, 0.64) to rotate FBM octaves.
+                       （仅引用常见的 3x3 正交旋转变换矩阵常数。）
