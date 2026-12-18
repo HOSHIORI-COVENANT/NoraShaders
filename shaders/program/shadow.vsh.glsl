@@ -2,6 +2,9 @@
 #include "/lib/emitters.glsl"
 uniform vec3 cameraPosition;
 uniform mat4 shadowModelViewInverse;
+#ifndef LT_OVERWORLD
+uniform float frameTimeCounter;
+#endif
 #include "/lib/settings.glsl"
 #ifdef LT_OVERWORLD
 uniform mat4 shadowModelView;
@@ -10,7 +13,7 @@ uniform mat4 shadowModelView;
 #include "/lib/stellar.glsl"
 #endif
 in vec4 at_midBlock;
-layout(rgba8) uniform writeonly image3D ltBlocks;
+layout(rgba16f) uniform writeonly image3D ltBlocks;
 #include "/lib/warp.glsl"
 in vec2 mc_Entity;
 out vec2 atlasUV;
@@ -30,14 +33,25 @@ void main() {
     gl_Position.xy /= shadowWarp(gl_Position.xy);
     atlasUV = (gl_TextureMatrix[0]*gl_MultiTexCoord0).xy;
     tint = gl_Color;
-    material = lampMaterial(int(mc_Entity.x),at_midBlock.xyz);
+    material = lampMaterial(int(mc_Entity.x),at_midBlock.xyz,gl_Normal);
     // All corners of a given block write the same value to the same cell.
     // Rebuilding each shadow pass also removes lights that were switched off.
     if(isLamp(material)) {
-        ivec3 cell=ivec3(floor(p+at_midBlock.xyz/64.0+fract(cameraPosition)))+ivec3(32,16,32);
+        vec3 center=p+at_midBlock.xyz/64.0;
+        ivec3 cell=ivec3(floor(center+fract(cameraPosition)))+ivec3(32,16,32);
         if(all(greaterThanEqual(cell,ivec3(0))) && all(lessThan(cell,ivec3(64,32,64)))) {
             float weight=material==101?.025:material==119?.05:material==118?.32:1.;
-            imageStore(ltBlocks,cell,vec4(lampHue(material),weight));
+            // Gain belongs in RGB: the spread pass divides out the alpha weight.
+            vec3 radiance=lampHue(material)*(material==endRod ? endRodGain : 1.);
+            if(isWick(material)) {
+                // Vanilla light levels already rise from 3 to 12. Lift single
+                // flames more, without letting them overpower adjacent lamps.
+                int index=material-singleCandle;
+                weight=.21+.20*float(index);
+                float gain=vec4(3.6,2.55,1.95,1.55)[index];
+                radiance*=gain*candlePulse(center,cameraPosition,frameTimeCounter);
+            }
+            imageStore(ltBlocks,cell,vec4(radiance,weight));
         }
     }
 #ifdef LT_END

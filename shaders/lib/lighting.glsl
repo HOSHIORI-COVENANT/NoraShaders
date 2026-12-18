@@ -6,7 +6,7 @@ uniform int heldBlockLightValue;
 uniform int heldBlockLightValue2;
 
 float surfaceFilm(vec3 p, vec3 n, float skyLight, int id) {
-    if (id == 123 || id == endRod) return 0.0;
+    if (id == 123 || id == endRod || isWick(id) || id==litWax) return 0.0;
     if (id == 106) return 0.82;
     if (id == 109) return 0.60;
     float coat = id == 108 ? 0.30 : 0.0;
@@ -35,18 +35,24 @@ vec3 diffuseLamp=vec3(0);
 float keyFraction=0.;
 #ifdef LT_TERRAIN
 in vec2 rodCross;
+in float waxTop;
 #endif
 vec3 shadeSurface(vec3 a, vec3 N, vec3 pos, vec2 lm, int id, float coat, bool isHand) {
 #ifdef LT_TERRAIN
+    if(isWick(id)) {
+        float pulse=candlePulse(pos,cameraPosition,frameTimeCounter);
+        vec3 flame=mix(lampHue(id),vec3(1.,.76,.46),.70);
+        return flame*(5.6*pulse*LAMP_POWER);
+    }
     if(id==endRod) {
-        // Bright centre, soft violet edges. Average the profile as the
+        // Warm white centre, amber edges. Average the profile as the
         // tube becomes subpixel to keep distant rods from flickering.
         float core=1.-smoothstep(1.02,1.98,dot(rodCross,rodCross));
         float pixels=.0625*viewHeight*gbufferProjection[1].y/max(.1,length(pos));
         core=mix(.68,core,smoothstep(1.,4.,pixels));
         float detail=smoothstep(.36,1.,luminance(a));
-        vec3 tube=mix(vec3(.65,.50,1.),vec3(.91,.87,1.),core);
-        return tube*(.95+core*(1.75+1.8*detail))*LAMP_POWER;
+        vec3 tube=mix(vec3(1.,.48,.16),vec3(1.,.76,.48),core);
+        return tube*(1.48+core*(2.55+2.0*detail))*LAMP_POWER;
     }
 #endif
     vec3 V = unitOr(cameraOffset()-pos,N);
@@ -116,6 +122,13 @@ vec3 shadeSurface(vec3 a, vec3 N, vec3 pos, vec2 lm, int id, float coat, bool is
 #endif
     float darken = metal ? 0.53 : (1.0-coat*0.26);
     vec3 lit = a*darken*(indirect + direct/PI)+glint;
+#ifdef LT_TERRAIN
+    if(id==litWax) {
+        // A translucent warm rim, leaving the dye and the base in normal lighting.
+        float rim=sq(sq(waxTop))*candlePulse(pos,cameraPosition,frameTimeCounter);
+        lit+=(a*.52+vec3(.042,.023,.012))*lampHue(singleCandle)*rim*LAMP_POWER;
+    }
+#endif
     // The deferred visibility ray may attenuate only direct illumination.
     if(!isLamp(id)) keyFraction=saturate(luminance(a*darken*direct/PI+glint)/max(.0001,luminance(lit)));
     diffuseLamp=a*lamp*darken*LAMP_POWER;

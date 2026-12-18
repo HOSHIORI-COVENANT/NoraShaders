@@ -74,6 +74,9 @@ void main() {
     if(isLamp(material)) {
         vec3 hue=lampHue(material);
         float w=lampMask(toLinear(albedo.rgb),material);
+        // Bias the distant screen-space tint toward the thin, bright shaft.
+        // Scale the distance moment with RGB to preserve the depth estimate.
+        if(material==endRod) w*=endRodGain;
 #ifdef LT_NETHER
         if(material==101 || material==119) w=0.;
 #endif

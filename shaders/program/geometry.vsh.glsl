@@ -3,6 +3,7 @@
 in vec2 mc_Entity;
 in vec4 at_midBlock;
 out vec2 rodCross;
+out float waxTop;
 #ifdef LT_OVERWORLD
 #include "/lib/settings.glsl"
 uniform mat4 gbufferModelViewInverse;
@@ -26,7 +27,10 @@ void main() {
     lightUV=clamp((raw*256.0-8.0)/240.0,0.0,1.0);
     tint=gl_Color;
 #ifdef LT_TERRAIN
-    material=lampMaterial(int(mc_Entity.x),at_midBlock.xyz);
+    int blockId=int(mc_Entity.x);
+    material=lampMaterial(blockId,at_midBlock.xyz,gl_Normal);
+    // Interpolate from base to rim on each candle, including shorter stems.
+    waxTop=material==litWax ? step(at_midBlock.y,blockId==candleCake ? -2. : 30.) : 0.;
     rodCross=vec2(0.);
     if(material==endRod) {
         // Drop the long axis. The remaining offsets span [-1,1] on the tube.

@@ -1,10 +1,18 @@
-# NoraShaders 1.5.0 Beta 3
+# NoraShaders v1.1.0-alpha.1
 
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC_BY--NC--SA_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
-由 **Hoshiori Covenant** 发布的写实风格 Minecraft 着色器包，面向 Minecraft Java 版 26.3、Fabric 与 Iris 1.11.7 制作，可搭配原版纹理使用。
+由 **Hoshiori Covenant** 发布的写实风格 Minecraft 着色器包，适用于 Minecraft Java 版 26.3及以后版本。
+**Changelog - v1.1.0-alpha.1**
+1.增强了末地烛的照明。
+2.优化了蜡烛点燃后的效果。
 
-A realistic shader pack for Minecraft Java Edition 26.3, Fabric, and Iris 1.11.7, published by **Hoshiori Covenant**. Designed to work out of the box with vanilla textures.
+A realistic shader pack for Minecraft Java Edition 26.3, published by **Hoshiori Covenant**. Designed to work out of the box with vanilla textures.
+
+**Changelog — v1.1.0-alpha.1**
+
+1. End rods now shine brighter and cast a warm white glow with a hint of orange.
+2. Lit candles now give off a warm, gently flickering glow. This applies to undyed candles, all 16 dyed variants, and candles on cakes.
 
 ## 安装与使用
 
