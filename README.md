@@ -9,7 +9,7 @@
 1. 增强了末地烛的照明。
 2. 优化了蜡烛点燃后的效果。
 
-A realistic shader pack for Minecraft Java Edition 26.3, published by **Hoshiori Covenant**. Designed to work out of the box with vanilla textures.
+A realistic shader pack for Minecraft Java Edition 26.3, published by **Hoshiori Covenant**.
 
 **Changelog — v1.1.0-alpha.1**
 
