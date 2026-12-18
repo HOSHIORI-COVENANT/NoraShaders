@@ -3,9 +3,11 @@
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC_BY--NC--SA_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 由 **Hoshiori Covenant** 发布的写实风格 Minecraft 着色器包，适用于 Minecraft Java 版 26.3及以后版本。
-**Changelog - v1.1.0-alpha.1**
-1.增强了末地烛的照明。
-2.优化了蜡烛点燃后的效果。
+
+**Changelog — v1.1.0-alpha.1**
+
+1. 增强了末地烛的照明。
+2. 优化了蜡烛点燃后的效果。
 
 A realistic shader pack for Minecraft Java Edition 26.3, published by **Hoshiori Covenant**. Designed to work out of the box with vanilla textures.
 
