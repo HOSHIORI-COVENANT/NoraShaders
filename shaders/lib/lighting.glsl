@@ -34,9 +34,24 @@ vec3 ggxLobe(vec3 N, vec3 V, vec3 L, float roughness, vec3 f0) {
 vec3 diffuseLamp=vec3(0);
 float keyFraction=0.;
 #ifdef LT_TERRAIN
-in vec2 rodCross;
+in vec2 lampCoord;
 in float waxTop;
+#else
+const vec2 lampCoord=vec2(0.);
 #endif
+vec3 lanternGlow(vec2 coord,vec3 albedo,float distanceToEye) {
+    // Keep the stepped contour up close and fade it out before it aliases.
+    float pixelsPerTexel=viewHeight*gbufferProjection[1].y/(32.*max(.1,distanceToEye));
+    vec2 stepped=(floor(coord*4.)+.5)*.25;
+    vec2 p=mix(coord,stepped,smoothstep(4.,10.,pixelsPerTexel));
+    float radius=length(vec2(p.x,(p.y-.20)*.94));
+    float gold=1.-smoothstep(1.72,2.92,radius);
+    float core=1.-smoothstep(.96,2.04,radius);
+    vec3 glass=mix(vec3(1.35,.235,.025),vec3(3.1,1.44,.245),gold);
+    glass=mix(glass,vec3(8.0,6.4,3.85),core);
+    // Preserve the animated texture without letting face shading dim the core.
+    return glass*(.86+.14*albedo.g)*LAMP_POWER;
+}
 vec3 shadeSurface(vec3 a, vec3 N, vec3 pos, vec2 lm, int id, float coat, bool isHand) {
 #ifdef LT_TERRAIN
     if(isWick(id)) {
@@ -47,7 +62,7 @@ vec3 shadeSurface(vec3 a, vec3 N, vec3 pos, vec2 lm, int id, float coat, bool is
     if(id==endRod) {
         // Warm white centre, amber edges. Average the profile as the
         // tube becomes subpixel to keep distant rods from flickering.
-        float core=1.-smoothstep(1.02,1.98,dot(rodCross,rodCross));
+        float core=1.-smoothstep(1.02,1.98,dot(lampCoord,lampCoord));
         float pixels=.0625*viewHeight*gbufferProjection[1].y/max(.1,length(pos));
         core=mix(.68,core,smoothstep(1.,4.,pixels));
         float detail=smoothstep(.36,1.,luminance(a));
@@ -136,7 +151,13 @@ vec3 shadeSurface(vec3 a, vec3 N, vec3 pos, vec2 lm, int id, float coat, bool is
         // The fixture's own light replaces diffuse self-light. Keep the
         // texture and its frame visible even when its lightmap is saturated.
         vec3 hue=lampHue(id);
-        float mask=lampMask(a,id);
+        float mask=lampMask(a,id,lampCoord);
+        if(id==lantern) {
+            vec3 frame=a*(.45*indirect+direct/PI)+.35*glint;
+            lit=mix(frame,lanternGlow(lampCoord,a,length(pos)),mask);
+            diffuseLamp=vec3(0.);
+            return lit+a*nightVision*vec3(.44,.60,.46);
+        }
         if(id==122) {
             vec3 rind=a*(indirect*.47+direct/PI)+.35*glint;
             vec3 candle=vec3(1.,.488,.096)*(.32+.61*a.g)*LAMP_POWER;

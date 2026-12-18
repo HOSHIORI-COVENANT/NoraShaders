@@ -73,7 +73,7 @@ void main() {
     sourceField=vec4(0.);
     if(isLamp(material)) {
         vec3 hue=lampHue(material);
-        float w=lampMask(toLinear(albedo.rgb),material);
+        float w=lampMask(toLinear(albedo.rgb),material,lampCoord);
         // Bias the distant screen-space tint toward the thin, bright shaft.
         // Scale the distance moment with RGB to preserve the depth estimate.
         if(material==endRod) w*=endRodGain;

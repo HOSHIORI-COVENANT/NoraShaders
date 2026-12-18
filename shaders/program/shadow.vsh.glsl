@@ -17,6 +17,7 @@ layout(rgba16f) uniform writeonly image3D ltBlocks;
 #include "/lib/warp.glsl"
 in vec2 mc_Entity;
 out vec2 atlasUV;
+out vec2 lampCoord;
 out vec4 tint;
 out float incidence;
 flat out int material;
@@ -34,6 +35,7 @@ void main() {
     atlasUV = (gl_TextureMatrix[0]*gl_MultiTexCoord0).xy;
     tint = gl_Color;
     material = lampMaterial(int(mc_Entity.x),at_midBlock.xyz,gl_Normal);
+    lampCoord=material==lantern ? lanternCoords(at_midBlock.xyz,gl_Normal) : vec2(0.);
     // All corners of a given block write the same value to the same cell.
     // Rebuilding each shadow pass also removes lights that were switched off.
     if(isLamp(material)) {

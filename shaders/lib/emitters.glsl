@@ -6,6 +6,7 @@ const float endRodGain = 1.85;
 const int singleCandle=128;
 const int candleCake=132;
 const int litWax=133;
+const int lantern=134;
 bool isWick(int id) { return id>=singleCandle && id<candleCake; }
 float candlePulse(vec3 pos,vec3 camera,float time) {
     // A stable phase per block, independent of the camera and shadow pass.
@@ -18,6 +19,9 @@ float candlePulse(vec3 pos,vec3 camera,float time) {
 // narrow shaft has two offsets of 4, while the wider socket has two of 8.
 int lampMaterial(int id, vec3 mid, vec3 normal) {
     if (id==endRod && all(greaterThan(abs(mid),vec3(6.)))) return -1;
+    // Only the four vertical faces of the 6 x 7 housing have glass panes.
+    // The cap and chains have narrower footprints than the housing.
+    if(id==lantern && (abs(normal.y)>.5 || min(abs(mid.x),abs(mid.z))<10.)) return -1;
     if(id==candleCake) {
         // The cake corners are 7 texels from the centre, the candle only 1.
         if(max(abs(mid.x),abs(mid.z))>12.) return -1;
@@ -31,14 +35,20 @@ int lampMaterial(int id, vec3 mid, vec3 normal) {
     }
     return id;
 }
-bool isLamp(int id) { return isWick(id) || id==endRod || id==122 || id==101 || id==104 || id==105 || (id>=111 && id<=120); }
+// Face coordinates in model texels. Hanging lanterns sit one texel higher,
+// but the two models share the same corner signs about the housing centre.
+vec2 lanternCoords(vec3 mid,vec3 normal) {
+    float x=abs(normal.x)>.5 ? mid.z : mid.x;
+    return vec2(x*.25,mid.y>14. ? 3.5 : -3.5);
+}
+bool isLamp(int id) { return isWick(id) || id==endRod || id==lantern || id==122 || id==101 || id==104 || id==105 || (id>=111 && id<=120); }
 // Linear emission chromaticities, kept independent of texture packs.
 vec3 lampHue(int id) {
     if(id==101 || id==119) return vec3(1.,.19,.026);
     if(id==122) return vec3(.73,.334,.078);
     if(id==120) return vec3(1.,.30,.072);
     if(id==104) return vec3(1.,.655,.245);
-    if(id==105) return vec3(1.,.397,.102);
+    if(id==105 || id==lantern) return vec3(1.,.397,.102);
     if(id==111) return vec3(.37,.87,1.);
     if(id==112) return vec3(.038,.57,1.);
     if(id==113) return vec3(1.,.73,.265);
@@ -51,7 +61,11 @@ vec3 lampHue(int id) {
     if(id==118) return vec3(1.,.034,.012);
     return vec3(0.);
 }
-float lampMask(vec3 a,int id) {
+float lampMask(vec3 a,int id,vec2 coord) {
+    if(id==lantern) {
+        vec2 edge=vec2(2.72,2.5)-abs(coord);
+        return smoothstep(-.09,.09,min(edge.x,edge.y));
+    }
     if(id==endRod || isWick(id)) return 1.;
     float peak=max(a.r,max(a.g,a.b));
     // Cutouts are bright yellow, the rind stays orange. The ratio

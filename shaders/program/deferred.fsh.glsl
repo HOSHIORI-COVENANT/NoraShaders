@@ -6,6 +6,11 @@ in vec2 texCoord;
 uniform sampler2D colortex0;
 uniform sampler2D colortex1;
 uniform sampler2D depthtex1;
+#ifdef LT_END
+// Iris saves depthtex2 before drawing the first-person hand and held item.
+// The player model already casts a shadow through the stellar shadow map.
+uniform sampler2D depthtex2;
+#endif
 uniform sampler2D colortex2;
 uniform sampler2D colortex3;
 const bool colortex2MipmapEnabled = true;
@@ -50,6 +55,14 @@ vec3 lightTint(vec3 c,vec3 P,vec3 lampRGB) {
 /* RENDERTARGETS: 0 */
 layout(location=0) out vec4 litColor;
 
+float occluderDepth(ivec2 pixel) {
+#ifdef LT_END
+    return texelFetch(depthtex2,pixel,0).r;
+#else
+    return texelFetch(depthtex1,pixel,0).r;
+#endif
+}
+
 // Cosine-weighted directional occlusion and a one-bounce estimate using
 // nearby visible receiver/emitter pairs. Work in view space throughout.
 vec3 contactLighting(vec3 c,vec3 P,vec3 N,bool matte) {
@@ -66,7 +79,7 @@ vec3 contactLighting(vec3 c,vec3 P,vec3 N,bool matte) {
         axis=mat2(-0.737369,0.675490,-0.675490,-0.737369)*axis;
         ivec2 q=ivec2((texCoord+offset)*screenSize());
         if(any(lessThan(q,ivec2(0))) || any(greaterThanEqual(q,ivec2(screenSize())))) continue;
-        float z=texelFetch(depthtex1,q,0).r;
+        float z=occluderDepth(q);
         if(z>=1.0) continue;
         vec3 Q=viewPosition((vec2(q)+0.5)/screenSize(),z);
         vec3 delta=Q-P;
@@ -75,6 +88,10 @@ vec3 contactLighting(vec3 c,vec3 P,vec3 N,bool matte) {
         vec3 toward=delta/dist;
         float weight=max(0.0,dot(N,toward)-0.065)*(1.0-dist/radius);
         occlusion+=weight;
+#ifdef LT_END
+        // Behind the hand the world depth is valid, but its colour is hidden.
+        if(z!=texelFetch(depthtex1,q,0).r) continue;
+#endif
         vec4 other=texelFetch(colortex1,q,0);
         vec3 emitter=mat3(gbufferModelView)*decodeNormal(other.xy);
         float cosine=saturate(dot(-toward,emitter));
@@ -119,7 +136,7 @@ float keyOcclusion(vec3 P,vec3 N) {
         vec2 edge=min(uv,1.-uv);
         float margin=min(edge.x,edge.y);
         if(margin<=0.) break;
-        float z=texelFetch(depthtex1,ivec2(uv*screenSize()),0).r;
+        float z=occluderDepth(ivec2(uv*screenSize()));
         float separation=q.w+viewPosition(uv,z).z;
         float thickness=.35+abs(L.z)*(t-prev)*1.18;
         if(z<1. && separation>max(.028,.001*q.w) && separation<thickness)
@@ -134,6 +151,13 @@ void main() {
     ivec2 pixel=ivec2(gl_FragCoord.xy);
     vec4 base=texelFetch(colortex0,pixel,0);
     float depth=texelFetch(depthtex1,pixel,0).r;
+#ifdef LT_END
+    // The hand writes colour and depth but leaves the world material underneath.
+    if(depth!=occluderDepth(pixel)) {
+        litColor=vec4(base.rgb,1.);
+        return;
+    }
+#endif
     vec3 P=viewPosition(texCoord,depth);
     if(depth>=1.0) {
         vec3 sky=skyRadiance(normalize(worldDirection(P)),true);

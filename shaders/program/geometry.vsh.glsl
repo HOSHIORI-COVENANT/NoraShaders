@@ -2,7 +2,7 @@
 #include "/lib/emitters.glsl"
 in vec2 mc_Entity;
 in vec4 at_midBlock;
-out vec2 rodCross;
+out vec2 lampCoord;
 out float waxTop;
 #ifdef LT_OVERWORLD
 #include "/lib/settings.glsl"
@@ -31,11 +31,12 @@ void main() {
     material=lampMaterial(blockId,at_midBlock.xyz,gl_Normal);
     // Interpolate from base to rim on each candle, including shorter stems.
     waxTop=material==litWax ? step(at_midBlock.y,blockId==candleCake ? -2. : 30.) : 0.;
-    rodCross=vec2(0.);
+    lampCoord=vec2(0.);
+    if(material==lantern) lampCoord=lanternCoords(at_midBlock.xyz,gl_Normal);
     if(material==endRod) {
         // Drop the long axis. The remaining offsets span [-1,1] on the tube.
         vec3 m=at_midBlock.xyz*.25;
-        rodCross=abs(m.y)>1.5 ? m.xz : (abs(m.x)>1.5 ? m.yz : m.xy);
+        lampCoord=abs(m.y)>1.5 ? m.xz : (abs(m.x)>1.5 ? m.yz : m.xy);
     }
 #ifdef LT_OVERWORLD
     vec3 pos=(gbufferModelViewInverse*vec4(viewPos,1.)).xyz;
