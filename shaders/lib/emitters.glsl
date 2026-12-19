@@ -7,6 +7,10 @@ const int singleCandle=128;
 const int candleCake=132;
 const int litWax=133;
 const int lantern=134;
+const int iceCrystal=135;
+const int icicle=136;
+// A level-four crystal contributes less to the tint than a full lamp.
+const float crystalWeight=4.0/15.0;
 bool isWick(int id) { return id>=singleCandle && id<candleCake; }
 float candlePulse(vec3 pos,vec3 camera,float time) {
     // A stable phase per block, independent of the camera and shadow pass.
@@ -41,7 +45,7 @@ vec2 lanternCoords(vec3 mid,vec3 normal) {
     float x=abs(normal.x)>.5 ? mid.z : mid.x;
     return vec2(x*.25,mid.y>14. ? 3.5 : -3.5);
 }
-bool isLamp(int id) { return isWick(id) || id==endRod || id==lantern || id==122 || id==101 || id==104 || id==105 || (id>=111 && id<=120); }
+bool isLamp(int id) { return isWick(id) || id==endRod || id==lantern || id==iceCrystal || id==122 || id==101 || id==104 || id==105 || (id>=111 && id<=120); }
 // Linear emission chromaticities, kept independent of texture packs.
 vec3 lampHue(int id) {
     if(id==101 || id==119) return vec3(1.,.19,.026);
@@ -56,6 +60,7 @@ vec3 lampHue(int id) {
     if(id==115) return vec3(1.,.425,.73);
     if(id==116) return vec3(.643,.542,1.);
     if(id==endRod) return vec3(1.,.62,.31);
+    if(id==iceCrystal) return vec3(.31,.55,1.);
     if(isWick(id)) return vec3(1.,.53,.205);
     if(id==117) return vec3(1.,.315,.083);
     if(id==118) return vec3(1.,.034,.012);
@@ -67,6 +72,7 @@ float lampMask(vec3 a,int id,vec2 coord) {
         return smoothstep(-.09,.09,min(edge.x,edge.y));
     }
     if(id==endRod || isWick(id)) return 1.;
+    if(id==iceCrystal) return crystalWeight;
     float peak=max(a.r,max(a.g,a.b));
     // Cutouts are bright yellow, the rind stays orange. The ratio
     // survives the face shading used by both vanilla and HD textures.

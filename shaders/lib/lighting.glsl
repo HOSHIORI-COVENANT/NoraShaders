@@ -6,7 +6,9 @@ uniform int heldBlockLightValue;
 uniform int heldBlockLightValue2;
 
 float surfaceFilm(vec3 p, vec3 n, float skyLight, int id) {
-    if (id == 123 || id == endRod || isWick(id) || id==litWax) return 0.0;
+    if (id == 123 || id == endRod || isWick(id) || id==litWax || id==iceCrystal) return 0.0;
+    // Icicles use crossed quads. A full ice reflection exposes both planes.
+    if (id == icicle) return 0.18;
     if (id == 106) return 0.82;
     if (id == 109) return 0.60;
     float coat = id == 108 ? 0.30 : 0.0;
@@ -152,6 +154,12 @@ vec3 shadeSurface(vec3 a, vec3 N, vec3 pos, vec2 lm, int id, float coat, bool is
         // texture and its frame visible even when its lightmap is saturated.
         vec3 hue=lampHue(id);
         float mask=lampMask(a,id,lampCoord);
+        if(id==iceCrystal) {
+            // Keep the facets visible in daylight and lift them gently in caves.
+            vec3 glow=mix(a,hue*a.b,.45)*mask*LAMP_POWER;
+            diffuseLamp=vec3(0.);
+            return max(lit,glow)+a*nightVision*vec3(.44,.60,.46);
+        }
         if(id==lantern) {
             vec3 frame=a*(.45*indirect+direct/PI)+.35*glint;
             lit=mix(frame,lanternGlow(lampCoord,a,length(pos)),mask);

@@ -9,7 +9,7 @@ void main() {
     gl_Position=ftransform();
 #if defined(LT_WEATHER) && defined(LT_OVERWORLD)
     weatherView=(gl_ModelViewMatrix*gl_Vertex).xyz;
-    // 26.3 gives rain exactly U=0..1. Snow drifts with an additional U offset.
+    // Rain spans exactly U=0..1. Snow drifts with an additional U offset.
     float u=gl_MultiTexCoord0.x;
     rainColumn=(u==0. || u==1.) ? 1 : 0;
 #endif
