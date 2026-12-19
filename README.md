@@ -1,4 +1,4 @@
-# NoraShaders v1.2.1-alpha.1
+# NoraShaders 1.20.3-26.3-v1.4.2-beta.1
 
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC_BY--NC--SA_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
@@ -6,9 +6,45 @@ NoraShaders 是由 **Hoshiori Covenant** 发布的幻想风格着色器包，适
 
 NoraShaders is a fantasy-themed shader pack published by **Hoshiori Covenant** for Minecraft Java Edition 1.20.3 through 26.3.
 
+## 安装与使用 / Installation
+
+**中文**
+
+1. 下载发布版 ZIP 压缩包。若自行打包，请确保 `shaders/` 文件夹位于压缩包根目录。
+2. 将 ZIP 压缩包放入 `.minecraft/shaderpacks/` 目录。
+3. 在游戏内的 Iris 光影设置中选择并启用 `NoraShaders`。
+
+**English**
+
+1. Download the release ZIP or create a ZIP with the `shaders/` folder at the top level.
+2. Place the ZIP in `.minecraft/shaderpacks/`.
+3. Open the Iris shader pack settings in Minecraft, select `NoraShaders`, and enable it.
+
 ## 更新日志 / Changelog
 
 <!-- 新版本排在最前。每个版本共用一个标题，先写中文日志，再紧跟对应的英文日志。 -->
+
+### v1.4.0-beta.1
+
+**新增预设**
+
+1. 在 Iris 光影设置的「飘雪」菜单中新增预设方案。
+2. 调整了手动调整雪粒子效果设置。
+
+**New preset**
+
+1. Added a preset option to the Snow menu in Iris shader settings.
+2. Adjusted the manual snow particle effect settings.
+
+### v1.3.0-beta.1
+
+**天气改进**
+
+1. 新增手动调整雪粒子效果设置。
+
+**Weather improvements**
+
+1. Added manual settings to adjust snow particle effects.
 
 ### v1.2.1-alpha.1
 
@@ -41,20 +77,6 @@ NoraShaders is a fantasy-themed shader pack published by **Hoshiori Covenant** f
 
 1. Increased the brightness of end rods.
 2. Improved the glow of lit candles.
-
-## 安装与使用 / Installation
-
-**中文**
-
-1. 下载发布版 ZIP 压缩包。若自行打包，请确保 `shaders/` 文件夹位于压缩包根目录。
-2. 将 ZIP 压缩包放入 `.minecraft/shaderpacks/` 目录。
-3. 在游戏内的 Iris 光影设置中选择并启用 `NoraShaders`。
-
-**English**
-
-1. Download the release ZIP or create a ZIP with the `shaders/` folder at the top level.
-2. Place the ZIP in `.minecraft/shaderpacks/`.
-3. Open the Iris shader pack settings in Minecraft, select `NoraShaders`, and enable it.
 
 ## 授权许可 / License
 

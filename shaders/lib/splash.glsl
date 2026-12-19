@@ -1,0 +1,21 @@
+// Rain and water entry share the splash sprites. Recognise their three
+// untinted colours in the particle atlas, independent of the atlas layout.
+// Keep the particle's trajectory and replace each square with a water bead.
+bool waterSprite(vec4 texel) {
+    ivec3 rgb=ivec3(texel.rgb*255.+.5);
+    return texel.a>.99 && rgb.b==204 && (rgb.rg==ivec2(71,106)
+        || rgb.rg==ivec2(24,72) || rgb.rg==ivec2(0,54));
+}
+
+vec4 splashBead(vec2 uv,vec2 lm) {
+    vec2 p=fract(uv*vec2(textureSize(gtexture,0)))-.5;
+    p.x*=1.28;
+    float d2=dot(p,p);
+    if(d2>.145) discard;
+    float edge=1.-smoothstep(.032,.145,d2);
+    vec2 glint=p+vec2(.075,.115);
+    float reflection=exp2(-dot(glint,glint)*80.);
+    vec3 light=vec3(.018,.026,.04)+lm.y*(skylightColor()+.19*directLight())
+              +vec3(.78,.56,.35)*sq(lm.x)*LAMP_POWER;
+    return vec4(light*(.48+reflection+.8*d2),edge*(.31+.23*reflection)*tint.a);
+}

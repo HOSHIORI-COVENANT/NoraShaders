@@ -52,6 +52,105 @@ float streaks(vec3 view,float u) {
     return opacity*smoothstep(.34,1.15,dist)*(1.-smoothstep(6.,11.,dist))
         *smoothstep(0.,.06,min(u,1.-u));
 }
+
+// Local coordinates and radius in screen pixels. Unresolved crystals share
+// their coverage between pixels instead of turning into bright single dots.
+float snowCrystal(vec2 q,float radius,float tilt) {
+    float area=radius*radius*tilt;
+    float span=max(1.,.9*sqrt(area));
+    float small=(1.-smoothstep(.18,1.25,length(q)/span))*min(1.,area);
+    float detail=smoothstep(1.6,4.2,radius*sqrt(tilt));
+    if(detail<=0.) return small;
+
+    // Fold into one half of a 60-degree sector, then draw the spine and
+    // two pairs of side branches. The filter width follows the pixel footprint.
+    q=abs(q/vec2(1.,tilt))/radius;
+    if(q.y>.57735027*q.x)
+        q=vec2(.5*q.x+.8660254*q.y,abs(.8660254*q.x-.5*q.y));
+    float spine=max(q.y-(.135-.055*q.x),q.x-1.);
+    float inner=max(abs(.8660254*(q.x-.38)-.5*q.y)-.080,q.y-.32);
+    float outer=max(abs(.8660254*(q.x-.65)-.5*q.y)-.065,q.y-.19);
+    float edge=min(spine,min(inner,outer));
+    float aa=.56/(radius*tilt);
+    return mix(small,1.-smoothstep(-aa,aa,edge),detail);
+}
+
+// Keep the game's precipitation bounds, but place flakes in world space.
+// Snow UVs already scroll and drift, so sampling them would move the whole sheet.
+float snowfall(vec3 view) {
+    // Preset A overrides only snowfall, preserving the four manual values.
+#if SNOW_PRESET == 1
+    const int sizePct=185, speedPct=20, swayPct=15;
+    const float densityPct=30.0;
+#else
+    const int sizePct=SNOW_SIZE, speedPct=SNOW_SPEED;
+    const int swayPct=SNOW_SWAY;
+    const float densityPct=SNOW_DENSITY;
+#endif
+    vec3 p=playerPosition(view);
+    vec2 local=p.xz+fract(cameraPosition.xz);
+    vec2 radial=floor(local);
+    vec2 cell=mod(radial+floor(mod(cameraPosition.xz,4096.)),4096.);
+    vec2 axis=vec2(-radial.y,radial.x)/max(.3,length(radial));
+    float x=dot(fract(local)-.5,axis);
+    float height=p.y+cameraPosition.y;
+    float dist=length(view);
+    // One block per metre. Projection supplies the inverse-depth scaling.
+    float pixel=max(.00001,2.*abs(view.z)/(viewHeight*abs(gbufferProjection[1][1])));
+    const float rowsPerBlock=24.;
+    const float jitter=.40;
+    const float sizeScale=float(sizePct)*.01;
+    const float maxRadius=.004*sizeScale;
+    // Leave room for the filter on both sides of each jittered row.
+    float bound=min(.5*(1.-jitter)/rowsPerBlock,maxRadius+1.35*pixel);
+    float wind=WIND_STRENGTH*dot(axis,vec2(.13,.065));
+    vec3 seed=dropHash(vec3(cell,47.));
+    // Use tenths of a percent. 10% gives three streams, 100% gives thirty.
+    const int densityUnits=int(densityPct*10.);
+    const int streamCount=(3*densityUnits+99)/100;
+    const float streams=float(3*densityUnits)/100.;
+    float nearWeight=1.-smoothstep(3.5,6.,dist);
+    float opacity=0.;
+    for(int i=0;i<streamCount;i++) {
+        if(i==2 && nearWeight<=0.) break;
+        // Each seed gives three independent speed/offset pairs via swizzling.
+        if(i>0 && i%3==0) seed=dropHash(vec3(cell,47.+12.*float(i)));
+        // Wrap the row IDs with Iris's one-hour clock. Each row has its own
+        // vertical jitter, kept inside the row so a flake never splits in two.
+        // Round to a multiple of six to keep both the row and its distance
+        // weight continuous across the one-hour clock wrap at every speed.
+        float baseCycles=.5*rowsPerBlock*(1560.+floor(1650.*seed.x));
+        float cycles=6.*floor(baseCycles*(float(speedPct)/600.)+.5);
+        float row=height*rowsPerBlock+frameTimeCounter*(cycles/3600.)+seed.y;
+        float weight=(i<2 && mod(floor(row),6.)==0.) ? 1. : nearWeight;
+        seed=seed.yzx;
+        if(weight<=0.) continue;
+        // Skip rows beyond the maximum jitter before computing their hash.
+        float rowOffset=fract(row)-.5;
+        if(abs(rowOffset)>.5*jitter+bound*rowsPerBlock) continue;
+        // Keep the original twelve streams intact. Shift the cell key for
+        // additional groups to avoid losing precision in large row IDs.
+        vec2 keyCell=cell+float(i/12)*vec2(541.,1297.);
+        vec3 r=dropHash(vec3(keyCell,mod(floor(row),cycles)+float(i%12)*4096.*rowsPerBlock));
+        if(float(i+1)>streams && fract(dot(r,vec3(31.,17.,53.)))>=fract(streams)) continue;
+        float dy=(rowOffset-jitter*(r.y-.5))/rowsPerBlock;
+        if(abs(dy)>bound) continue;
+        float phase=2.*PI*(r.y+frameTimeCounter/3600.*floor(380.+320.*r.z));
+        float sway=(wind*sin(phase)+.042*sin(2.*phase+6.*r.x))*(float(swayPct)*.01);
+        float dx=x-(r.x-.5)*.73-sway;
+        if(abs(dx)>bound) continue;
+
+        // Keep the world-space size fixed throughout each flight.
+        float angle=PI*r.z+.76*sin(phase+5.*r.x);
+        vec2 along=vec2(cos(angle),sin(angle));
+        vec2 q=vec2(dot(vec2(dx,dy),along),dot(vec2(dx,dy),vec2(-along.y,along.x)));
+        float radius=mix(.0025*sizeScale,maxRadius,r.z);
+        float tilt=.56+.44*sq(cos(phase+4.*r.z));
+        opacity+=weight*snowCrystal(q/pixel,radius/pixel,tilt)*(.55+.15*r.z);
+    }
+    return opacity*smoothstep(.24,.55,abs(view.z))*(1.-smoothstep(4.,10.,dist))
+        *smoothstep(0.,.06,.5-abs(x));
+}
 #endif
 
 #ifdef LT_TERRAIN
