@@ -2,9 +2,9 @@
 
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC_BY--NC--SA_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
-由 **Hoshiori Covenant** 发布的写实风格 Minecraft 着色器包，适用于 Minecraft Java 1.20.3~26.3版本。
+NoraShaders 是由 **Hoshiori Covenant** 发布的幻想风格着色器包，适用于 Minecraft Java 版 1.20.3 至 26.3。
 
-NoraShaders is a realistic shader pack for Minecraft Java Edition 26.3 and later, published by **Hoshiori Covenant**.
+NoraShaders is a fantasy-themed shader pack published by **Hoshiori Covenant** for Minecraft Java Edition 1.20.3 through 26.3.
 
 ## 更新日志 / Changelog
 
@@ -14,38 +14,40 @@ NoraShaders is a realistic shader pack for Minecraft Java Edition 26.3 and later
 
 **问题修复**
 
-1. 修复了第一人称视角下，人物投影错误的问题。
+1. 修复了第一人称视角下玩家阴影显示异常的问题。
 
-**Bug fix**
+**Bug fixes**
 
-1. Fixed a bug that caused the player's shadow to appear incorrectly in first-person view.
+1. Fixed an issue that caused the player's shadow to render incorrectly in first-person view.
 
 ### v1.2.0-alpha.1
 
-**Changelog**
+**新增效果**
 
-1. 为灯笼添加了发光灯面效果。
+1. 为灯笼的灯面添加了发光效果。
 
-**Changelog**
+**New effects**
 
 1. Added a glow to lantern panes.
 
 ### v1.1.0-alpha.1
 
-**Changelog**
+**照明改进**
 
-1. 增强了末地烛的照明。
-2. 优化了蜡烛点燃后的效果。
+1. 提高了末地烛的亮度。
+2. 改进了蜡烛点燃后的发光效果。
 
-**Changelog**
+**Lighting improvements**
 
 1. Increased the brightness of end rods.
 2. Improved the glow of lit candles.
 
 ## 安装与使用 / Installation
 
-1. 下载发布压缩包（或将本仓库根目录打包为 `.zip`）。
-2. 将光影包放入 `.minecraft/shaderpacks/` 目录。
+**中文**
+
+1. 下载发布版 ZIP 压缩包。若自行打包，请确保 `shaders/` 文件夹位于压缩包根目录。
+2. 将 ZIP 压缩包放入 `.minecraft/shaderpacks/` 目录。
 3. 在游戏内的 Iris 光影设置中选择并启用 `NoraShaders`。
 
 **English**
