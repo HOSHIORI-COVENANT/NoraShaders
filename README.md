@@ -6,6 +6,20 @@ NoraShaders 是由 **Hoshiori Covenant** 发布的幻想风格着色器包，适
 
 NoraShaders is a fantasy-themed shader pack published by **Hoshiori Covenant** for Minecraft Java Edition 1.20.3 through 26.3.
 
+## 安装与使用 / Installation
+
+**中文**
+
+1. 下载发布版 ZIP 压缩包。若自行打包，请确保 `shaders/` 文件夹位于压缩包根目录。
+2. 将 ZIP 压缩包放入 `.minecraft/shaderpacks/` 目录。
+3. 在游戏内的 Iris 光影设置中选择并启用 `NoraShaders`。
+
+**English**
+
+1. Download the release ZIP or create a ZIP with the `shaders/` folder at the top level.
+2. Place the ZIP in `.minecraft/shaderpacks/`.
+3. Open the Iris shader pack settings in Minecraft, select `NoraShaders`, and enable it.
+
 ## 更新日志 / Changelog
 
 <!-- 新版本排在最前。每个版本共用一个标题，先写中文日志，再紧跟对应的英文日志。 -->
@@ -63,20 +77,6 @@ NoraShaders is a fantasy-themed shader pack published by **Hoshiori Covenant** f
 
 1. Increased the brightness of end rods.
 2. Improved the glow of lit candles.
-
-## 安装与使用 / Installation
-
-**中文**
-
-1. 下载发布版 ZIP 压缩包。若自行打包，请确保 `shaders/` 文件夹位于压缩包根目录。
-2. 将 ZIP 压缩包放入 `.minecraft/shaderpacks/` 目录。
-3. 在游戏内的 Iris 光影设置中选择并启用 `NoraShaders`。
-
-**English**
-
-1. Download the release ZIP or create a ZIP with the `shaders/` folder at the top level.
-2. Place the ZIP in `.minecraft/shaderpacks/`.
-3. Open the Iris shader pack settings in Minecraft, select `NoraShaders`, and enable it.
 
 ## 授权许可 / License
 
