@@ -77,7 +77,7 @@ vec3 submergedLight(vec3 c,vec3 pos,float dist) {
     vec3 absolute=pos+cameraPosition;
     vec2 p=absolute.xz-absolute.y*lightDir.xz/max(lightDir.y,0.18);
     float t=frameTimeCounter;
-    p+=0.39*vec2(noise2(p*1.3+t*0.46),noise2(p*1.1-t*0.27));
+    p+=0.39*vec2(valueNoise2D(p*1.3+t*0.46),valueNoise2D(p*1.1-t*0.27));
     float a=sin(dot(p,vec2(4.7,2.0))+t*1.67);
     float b=sin(dot(p,vec2(1.1,-6.9))+t*1.31);
     float d=cos(dot(p,vec2(6.1,-3.2))-t*1.54);
@@ -131,7 +131,7 @@ void main() {
         float density=0.;
         for(int k=0;k<5;++k) {
             vec3 point=cameraPosition+dir*(min(110.,dist)*(.1+.2*float(k)));
-            density+=noise2((point.xz+vec2(.32,-.47)*point.y)*.054+.013*frameTimeCounter);
+            density+=valueNoise2D((point.xz+vec2(.32,-.47)*point.y)*.054+.013*frameTimeCounter);
         }
         haze*=.50+.19*density;
         float low=exp2(-0.017*max(cameraPosition.y+worldDirection(p).y*0.3-32.0,0.0));

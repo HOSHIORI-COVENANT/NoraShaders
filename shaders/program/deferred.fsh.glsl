@@ -2,7 +2,9 @@
 #include "/lib/sky.glsl"
 
 in vec2 texCoord;
+#ifdef IRIS_FEATURE_CUSTOM_IMAGES
 #include "/lib/field.glsl"
+#endif
 uniform sampler2D colortex0;
 uniform sampler2D colortex1;
 uniform sampler2D depthtex1;
@@ -18,17 +20,20 @@ const bool colortex2MipmapEnabled = true;
 // Filter both together to infer local hue without adding a second light source.
 vec3 lightTint(vec3 c,vec3 P,vec3 lampRGB) {
     if(max(lampRGB.r,max(lampRGB.g,lampRGB.b))<1e-6) return c;
+    vec3 base=lampBase();
+    vec3 response=lampRGB/base;
+#ifdef IRIS_FEATURE_CUSTOM_IMAGES
     float coverage;
     vec4 field=worldLamps(playerPosition(P),coverage);
     vec3 chroma=field.rgb/max(.0001,field.a);
-    vec3 base=lampBase();
-    vec3 response=lampRGB/base;
     // Match the screen-space path: zero spill leaves base lighting intact.
     vec3 target=mix(base,chroma*1.11,COLOR_SPILL);
     float weight=smoothstep(.0001,.18,field.a);
     vec3 nearby=mix(base,target,weight);
     if(coverage>=.999 && field.a>.0001)
         return max(vec3(0),c+response*(nearby-base));
+#endif
+    // Use visible emitters outside the volume or when image stores are unavailable.
     float d=length(P);
     float radius=clamp(.5*viewHeight*gbufferProjection[1].y/max(-P.z,.5),1.,.36*viewHeight);
     vec3 acc=vec3(0.);
@@ -49,7 +54,9 @@ vec3 lightTint(vec3 c,vec3 P,vec3 lampRGB) {
     vec3 hue=acc/max(.001,max(acc.r,max(acc.g,acc.b)));
     float influence=COLOR_SPILL*sum/(sum+.127);
     vec3 tint=mix(base,1.08*hue,influence);
+#ifdef IRIS_FEATURE_CUSTOM_IMAGES
     if(field.a>.0001) tint=mix(tint,nearby,coverage);
+#endif
     return max(vec3(0),c+response*(tint-base));
 }
 /* RENDERTARGETS: 0 */

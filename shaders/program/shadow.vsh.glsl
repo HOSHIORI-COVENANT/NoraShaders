@@ -1,4 +1,6 @@
+#ifdef IRIS_FEATURE_CUSTOM_IMAGES
 #extension GL_ARB_shader_image_load_store : require
+#endif
 #include "/lib/emitters.glsl"
 uniform vec3 cameraPosition;
 uniform mat4 shadowModelViewInverse;
@@ -13,7 +15,9 @@ uniform mat4 shadowModelView;
 #include "/lib/stellar.glsl"
 #endif
 in vec4 at_midBlock;
+#ifdef IRIS_FEATURE_CUSTOM_IMAGES
 layout(rgba16f) uniform writeonly image3D ltBlocks;
+#endif
 #include "/lib/warp.glsl"
 in vec2 mc_Entity;
 out vec2 atlasUV;
@@ -36,6 +40,7 @@ void main() {
     tint = gl_Color;
     material = lampMaterial(int(mc_Entity.x),at_midBlock.xyz,gl_Normal);
     lampCoord=material==lantern ? lanternCoords(at_midBlock.xyz,gl_Normal) : vec2(0.);
+#ifdef IRIS_FEATURE_CUSTOM_IMAGES
     // All corners of a given block write the same value to the same cell.
     // Rebuilding each shadow pass also removes lights that were switched off.
     if(isLamp(material)) {
@@ -56,6 +61,7 @@ void main() {
             imageStore(ltBlocks,cell,vec4(radiance,weight));
         }
     }
+#endif
 #ifdef LT_END
     incidence=max(0.,dot(mat3(shadowModelViewInverse)*gl_NormalMatrix*gl_Normal,starAxis()));
 #else

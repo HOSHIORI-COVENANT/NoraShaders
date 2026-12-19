@@ -13,7 +13,7 @@ float surfaceFilm(vec3 p, vec3 n, float skyLight, int id) {
 #ifdef LT_OVERWORLD
     if (wetness > 0.005 && skyLight > 0.78 && n.y > 0.85 && id != 110 && id != 102 && id != 103 && (id<124 || id>126)) {
         vec2 xz = (p+cameraPosition).xz;
-        float pools = 0.73*noise2(xz*0.46)+0.27*noise2(xz*1.63);
+        float pools = 0.73*valueNoise2D(xz*0.46)+0.27*valueNoise2D(xz*1.63);
         float rainFilm = wetness*smoothstep(0.80,0.98,skyLight)*PUDDLE_STRENGTH;
         coat = max(coat,min(0.74,rainFilm*(0.12+0.58*smoothstep(0.39,0.61,pools))));
     }
@@ -113,7 +113,7 @@ vec3 shadeSurface(vec3 a, vec3 N, vec3 pos, vec2 lm, int id, float coat, bool is
     // Two opposing lobes separate cave walls. Warm pools light the
     // underside of the canopy while cooler biomes have a high side light.
     float floorLight=exp2(-.033*max(pos.y+cameraPosition.y-32.,0.));
-    float glow=.58+.42*noise2((pos.xz+cameraPosition.xz)*.095+frameTimeCounter*.016);
+    float glow=.58+.42*valueNoise2D((pos.xz+cameraPosition.xz)*.095+frameTimeCounter*.016);
     vec3 key=abyssPalette(vec3(.43,.142,.083),vec3(.102,.368,.545),
          vec3(.54,.132,.134),vec3(.366,.179,.77),vec3(.31,.32,.44));
     float chill=clamp(ltSoul+ltWarped+ltBasalt,0.,1.);
