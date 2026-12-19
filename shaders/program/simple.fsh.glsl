@@ -13,22 +13,37 @@ layout(location=0) out vec4 scene;
 in vec3 weatherView;
 flat in int rainColumn;
 #endif
+#ifdef LT_PARTICLES
+#include "/lib/splash.glsl"
+#endif
 void main() {
 #ifdef LT_SKIP
     discard;
-#else
-#if defined(LT_WEATHER) && defined(LT_OVERWORLD)
+#elif defined(LT_WEATHER) && defined(LT_OVERWORLD)
+    initLight();
     if(rainColumn==1) {
-        initLight();
         float opacity=streaks(weatherView,atlasUV.x)*tint.a*RAIN_STREAKS;
         if(opacity<.001) discard;
         scene=vec4(dropLight(lightUV),min(.48,opacity));
+    } else {
+        float opacity=snowfall(weatherView)*tint.a;
+        if(opacity<.001) discard;
+        vec3 snow=vec3(.022,.026,.032)+lightUV.y*(1.32*skylightColor()+.16*directLight())
+                 +vec3(.67,.47,.28)*sq(lightUV.x)*LAMP_POWER;
+        scene=vec4(snow,min(.73,opacity));
+    }
+#else
+    vec4 c=tint;
+#ifndef LT_BASIC
+    vec4 texel=texture(gtexture,atlasUV);
+#ifdef LT_PARTICLES
+    if(rainStrength>.001 && waterSprite(texel)) {
+        initLight();
+        scene=splashBead(atlasUV,lightUV);
         return;
     }
 #endif
-    vec4 c=tint;
-#ifndef LT_BASIC
-    c*=texture(gtexture,atlasUV);
+    c*=texel;
 #endif
     if(c.a<max(alphaTestRef,0.002)) discard;
 #ifdef LT_DAMAGE

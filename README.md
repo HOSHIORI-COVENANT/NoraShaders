@@ -1,4 +1,4 @@
-# NoraShaders v1.2.1-alpha.1
+# NoraShaders 1.20.3-26.3-v1.4.2-beta.1
 
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC_BY--NC--SA_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
@@ -9,6 +9,28 @@ NoraShaders is a fantasy-themed shader pack published by **Hoshiori Covenant** f
 ## 更新日志 / Changelog
 
 <!-- 新版本排在最前。每个版本共用一个标题，先写中文日志，再紧跟对应的英文日志。 -->
+
+### v1.4.0-beta.1
+
+**新增预设**
+
+1. 在 Iris 光影设置的「飘雪」菜单中新增预设方案。
+2. 调整了手动调整雪粒子效果设置。
+
+**New preset**
+
+1. Added a preset option to the Snow menu in Iris shader settings.
+2. Adjusted the manual snow particle effect settings.
+
+### v1.3.0-beta.1
+
+**天气改进**
+
+1. 新增手动调整雪粒子效果设置。
+
+**Weather improvements**
+
+1. Added manual settings to adjust snow particle effects.
 
 ### v1.2.1-alpha.1
 
