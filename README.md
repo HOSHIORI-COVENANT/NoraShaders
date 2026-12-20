@@ -1,4 +1,4 @@
-# NoraShaders 26.4-v1.5.0-beta.1
+# NoraShaders 26.4-v1.5.1-beta.1
 
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC_BY--NC--SA_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
@@ -23,6 +23,16 @@ NoraShaders is a fantasy-themed shader pack published by **Hoshiori Covenant**.
 ## 更新日志 / Changelog
 
 <!-- 新版本排在最前。每个版本共用一个标题，先写中文日志，再紧跟对应的英文日志。 -->
+
+### v1.5.1-beta.1
+
+**问题修复**
+
+1. 修复了 Vulkan 渲染下，天空噪声采样接缝错误导致的渲染问题。
+
+**Bug fixes**
+
+1. Fixed visible seams in the sky caused by inconsistent noise sampling when using Vulkan.
 
 ### v1.5.0-beta.1
 

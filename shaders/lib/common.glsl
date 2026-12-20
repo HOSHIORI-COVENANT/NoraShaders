@@ -51,10 +51,13 @@ float hash12(vec2 p) {
     return fract((h.x + h.y)*h.z);
 }
 float valueNoise2D(vec2 p) {
-    vec2 i = floor(p), f = fract(p);
+    // Finish corner offsets in integer space so both cells hash the same
+    // point even when the driver contracts floating-point multiply-adds.
+    ivec2 i = ivec2(floor(p));
+    vec2 f = fract(p);
     f = f*f*(3.0-2.0*f);
-    return mix(mix(hash12(i), hash12(i+vec2(1,0)), f.x),
-               mix(hash12(i+vec2(0,1)),hash12(i+vec2(1)),f.x),f.y);
+    return mix(mix(hash12(i), hash12(i+ivec2(1,0)), f.x),
+               mix(hash12(i+ivec2(0,1)),hash12(i+ivec2(1)),f.x),f.y);
 }
 // Stationary interleaved gradient noise avoids temporal sparkle in still views.
 float dither(vec2 p) { return fract(52.9829189*fract(dot(p,vec2(0.06711056,0.00583715)))); }

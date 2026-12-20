@@ -3,12 +3,15 @@
 // Trilinear value noise on a 3D lattice. Both the cloud shell and celestial
 // sphere use directions in world space, without a planar horizon singularity.
 float noise3D(vec3 p) {
-    vec3 f=fract(p), i=floor(p);
+    ivec3 i=ivec3(floor(p));
+    vec3 f=fract(p);
     f=f*f*(3.0-2.0*f);
-    vec2 q=i.xy+vec2(53.0,113.0)*i.z;
-    vec2 r=q+vec2(53.0,113.0);
-    vec4 a=vec4(hash12(q),hash12(q+vec2(0,1)),hash12(r),hash12(r+vec2(0,1)));
-    vec4 b=vec4(hash12(q+vec2(1,0)),hash12(q+1.),hash12(r+vec2(1,0)),hash12(r+1.));
+    // Keep both Z slices and every shared corner integral until hash12.
+    const ivec2 stride=ivec2(53,113);
+    ivec2 q=i.xy+stride*i.z;
+    ivec2 r=q+stride;
+    vec4 a=vec4(hash12(q),hash12(q+ivec2(0,1)),hash12(r),hash12(r+ivec2(0,1)));
+    vec4 b=vec4(hash12(q+ivec2(1,0)),hash12(q+1),hash12(r+ivec2(1,0)),hash12(r+1));
     vec4 c=mix(a,b,f.x);
     vec2 d=mix(c.xz,c.yw,f.y);
     return mix(d.x,d.y,f.z);
