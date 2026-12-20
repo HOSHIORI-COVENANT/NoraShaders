@@ -1,4 +1,4 @@
-# NoraShaders 26.4-v1.5.0-beta.1
+# NoraShaders 1.18.2-1.20.2-v1.5.0-beta.2
 
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC_BY--NC--SA_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
@@ -24,17 +24,15 @@ NoraShaders is a fantasy-themed shader pack published by **Hoshiori Covenant**.
 
 <!-- 新版本排在最前。每个版本共用一个标题，先写中文日志，再紧跟对应的英文日志。 -->
 
-### v1.5.0-beta.1
+### v1.5.0-beta.2
 
-**Minecraft 26.4 适配**
+**Minecraft 1.18.2 至 1.20.2 适配**
 
-1. 为冰晶添加微弱的蓝色光和以及环境渲染。
-2. 为脆冰、雕纹浮冰和浮冰砖及其变体添加冰面反射。
+1. 已完成对 Minecraft 1.18.2 至 1.20.2 的适配。
 
-**Minecraft 26.4 support**
+**Minecraft 1.18.2 through 1.20.2 support**
 
-1. Added a faint blue glow and ambient lighting effects to ice crystals.
-2. Added ice reflections to brittle ice, chiseled packed ice, and packed ice bricks and their variants.
+1. Added support for Minecraft versions 1.18.2 through 1.20.2.
 
 ### v1.4.0-beta.1
 
