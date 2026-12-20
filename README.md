@@ -1,4 +1,4 @@
-# NoraShaders 26.4-v1.5.1-beta.1
+# NoraShaders 26.4-v1.5.2-beta.1
 
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC_BY--NC--SA_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
@@ -23,6 +23,18 @@ NoraShaders is a fantasy-themed shader pack published by **Hoshiori Covenant**.
 ## 更新日志 / Changelog
 
 <!-- 新版本排在最前。每个版本共用一个标题，先写中文日志，再紧跟对应的英文日志。 -->
+
+### v1.5.2-beta.1
+
+**高清材质包兼容性**
+
+1. 在支持粒子 ID 的 Iris 版本（如 1.12.5）中，雨天的雨滴和入水水花按粒子类型绘制。使用 Faithful 64x 时，水珠大小不再受贴图分辨率影响。
+2. 在此模式下，钓鱼波纹保留材质包的外观。Iris 1.12.4 继续使用原版贴图颜色识别水花。
+
+**HD resource pack compatibility**
+
+1. On Iris versions with particle ID support, including 1.12.5, raindrops and water-entry splashes are drawn by particle type during rain. Droplets keep their size when using Faithful 64x.
+2. In this mode, fishing ripples retain the resource pack's appearance. Iris 1.12.4 still identifies splashes by the vanilla sprite colors.
 
 ### v1.5.1-beta.1
 

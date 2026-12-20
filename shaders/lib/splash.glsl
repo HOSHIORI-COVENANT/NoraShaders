@@ -1,14 +1,29 @@
-// Rain and water entry share the splash sprites. Recognise their three
-// untinted colours in the particle atlas, independent of the atlas layout.
-// Keep the particle's trajectory and replace each square with a water bead.
+#ifdef IRIS_PARTICLE_PROPERTIES_SUPPORT
+flat in int particleId;
+in vec2 particleUV;
+const int rainParticle=201;
+const int splashParticle=202;
+
+// Use the original 8x8 footprint as local units, regardless of atlas resolution.
+// The two outer drops flank a lower centre drop on water entry.
+vec2 splashOffset(vec2 uv, int id) {
+    vec2 q=uv*8.0;
+    if(id==splashParticle) {
+        if(abs(q.x-3.5)<.5) return q-vec2(3.5,7.5);
+        return q-vec2(q.x<3.5 ? 2.5 : 4.5,6.5);
+    }
+    return q-(q.x<3.5 ? vec2(2.5,6.5) : vec2(4.5,7.5));
+}
+#else
+// Older Iris versions expose only the untinted vanilla sprite colours.
 bool waterSprite(vec4 texel) {
     ivec3 rgb=ivec3(texel.rgb*255.+.5);
     return texel.a>.99 && rgb.b==204 && (rgb.rg==ivec2(71,106)
         || rgb.rg==ivec2(24,72) || rgb.rg==ivec2(0,54));
 }
+#endif
 
-vec4 splashBead(vec2 uv,vec2 lm) {
-    vec2 p=fract(uv*vec2(textureSize(gtexture,0)))-.5;
+vec4 splashBead(vec2 p,vec2 lm) {
     p.x*=1.28;
     float d2=dot(p,p);
     if(d2>.145) discard;

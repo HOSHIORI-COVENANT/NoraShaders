@@ -35,11 +35,19 @@ void main() {
 #else
     vec4 c=tint;
 #ifndef LT_BASIC
+#if defined(LT_PARTICLES) && defined(IRIS_PARTICLE_PROPERTIES_SUPPORT)
+    // Draw across the quad before testing the resource pack's sprite alpha.
+    if(rainStrength>.001 && (particleId==rainParticle || particleId==splashParticle)) {
+        initLight();
+        scene=splashBead(splashOffset(particleUV,particleId),lightUV);
+        return;
+    }
+#endif
     vec4 texel=texture(gtexture,atlasUV);
-#ifdef LT_PARTICLES
+#if defined(LT_PARTICLES) && !defined(IRIS_PARTICLE_PROPERTIES_SUPPORT)
     if(rainStrength>.001 && waterSprite(texel)) {
         initLight();
-        scene=splashBead(atlasUV,lightUV);
+        scene=splashBead(fract(atlasUV*vec2(textureSize(gtexture,0)))-.5,lightUV);
         return;
     }
 #endif

@@ -1,12 +1,23 @@
 out vec2 atlasUV;
 out vec2 lightUV;
 out vec4 tint;
+#if defined(LT_PARTICLES) && defined(IRIS_PARTICLE_PROPERTIES_SUPPORT)
+in ivec2 mc_Entity;
+flat out int particleId;
+out vec2 particleUV;
+#endif
 #if defined(LT_WEATHER) && defined(LT_OVERWORLD)
 out vec3 weatherView;
 flat out int rainColumn;
 #endif
 void main() {
     gl_Position=ftransform();
+#if defined(LT_PARTICLES) && defined(IRIS_PARTICLE_PROPERTIES_SUPPORT)
+    particleId=mc_Entity.x;
+    // QuadParticleRenderState emits bottom right, top right, top left, bottom left.
+    int corner=gl_VertexID & 3;
+    particleUV=vec2(corner<2 ? 1.0 : 0.0, (corner==0 || corner==3) ? 1.0 : 0.0);
+#endif
 #if defined(LT_WEATHER) && defined(LT_OVERWORLD)
     weatherView=(gl_ModelViewMatrix*gl_Vertex).xyz;
     // Rain spans exactly U=0..1. Snow drifts with an additional U offset.
