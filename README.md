@@ -1,10 +1,10 @@
-# NoraShaders 1.20.3-26.3-v1.4.2-beta.1
+# NoraShaders 1.20.3-26.3-v1.5.2-beta.1
 
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC_BY--NC--SA_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
-NoraShaders 是由 **Hoshiori Covenant** 发布的幻想风格着色器包，适用于 Minecraft Java 版 1.20.3 至 26.3。
+NoraShaders 是由 **Hoshiori Covenant** 发布的幻想风格着色器包。
 
-NoraShaders is a fantasy-themed shader pack published by **Hoshiori Covenant** for Minecraft Java Edition 1.20.3 through 26.3.
+NoraShaders is a fantasy-themed shader pack published by **Hoshiori Covenant**.
 
 ## 安装与使用 / Installation
 
@@ -24,14 +24,24 @@ NoraShaders is a fantasy-themed shader pack published by **Hoshiori Covenant** f
 
 <!-- 新版本排在最前。每个版本共用一个标题，先写中文日志，再紧跟对应的英文日志。 -->
 
+### v1.5.2-beta.1
+
+**Faithful 64x 兼容性更新**
+
+1. 修复了使用 Faithful 64x 时，雨天粒子效果失效问题。
+
+**Faithful 64x compatibility update**
+
+1. Fixed an issue that prevented rain particle effects from working with Faithful 64x.
+
 ### v1.4.0-beta.1
 
-**新增预设**
+**新增设置**
 
 1. 在 Iris 光影设置的「飘雪」菜单中新增预设方案。
 2. 调整了手动调整雪粒子效果设置。
 
-**New preset**
+**New settings**
 
 1. Added a preset option to the Snow menu in Iris shader settings.
 2. Adjusted the manual snow particle effect settings.

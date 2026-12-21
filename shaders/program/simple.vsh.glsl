@@ -1,12 +1,20 @@
 out vec2 atlasUV;
 out vec2 lightUV;
 out vec4 tint;
+#if defined(LT_PARTICLES) && MC_VERSION >= 260300
+out vec2 particleUV;
+#endif
 #if defined(LT_WEATHER) && defined(LT_OVERWORLD)
 out vec3 weatherView;
 flat out int rainColumn;
 #endif
 void main() {
     gl_Position=ftransform();
+#if defined(LT_PARTICLES) && MC_VERSION >= 260300
+    // 26.3 and Sodium emit bottom right, top right, top left, bottom left.
+    int corner=gl_VertexID & 3;
+    particleUV=vec2(corner<2 ? 1.0 : 0.0, (corner==0 || corner==3) ? 1.0 : 0.0);
+#endif
 #if defined(LT_WEATHER) && defined(LT_OVERWORLD)
     weatherView=(gl_ModelViewMatrix*gl_Vertex).xyz;
     // 26.3 gives rain exactly U=0..1. Snow drifts with an additional U offset.

@@ -1,14 +1,51 @@
-// Rain and water entry share the splash sprites. Recognise their three
-// untinted colours in the particle atlas, independent of the atlas layout.
-// Keep the particle's trajectory and replace each square with a water bead.
+// Iris 1.11.7 has no particle IDs. Rain, splash and fishing share these sprites.
 bool waterSprite(vec4 texel) {
     ivec3 rgb=ivec3(texel.rgb*255.+.5);
     return texel.a>.99 && rgb.b==204 && (rgb.rg==ivec2(71,106)
         || rgb.rg==ivec2(24,72) || rgb.rg==ivec2(0,54));
 }
 
-vec4 splashBead(vec2 uv,vec2 lm) {
-    vec2 p=fract(uv*vec2(textureSize(gtexture,0)))-.5;
+#if MC_VERSION >= 260300
+in vec2 particleUV;
+
+bool splashPixel(ivec2 pos,ivec3 rgb) {
+    vec4 c=texelFetch(gtexture,pos,0);
+    return c.a>.99 && ivec3(c.rgb*255.+.5)==rgb;
+}
+
+// Faithful 64x Release 16 uses 32x32 splash frames. Match two opaque
+// landmarks per frame, even if the current fragment is transparent.
+int faithfulSplashFrame(vec2 atlasPixel,ivec2 size) {
+    vec2 origin=atlasPixel-particleUV*32.;
+    // Only a 32x32 sprite has a constant origin across the entire quad.
+    // Measure before branching on fragment coordinates.
+    if(any(greaterThan(fwidth(origin),.5*fwidth(particleUV)+.001))) return -1;
+    // Both the HD artwork and the replacement beads fit in this region.
+    if(particleUV.y<.70 || particleUV.x<.15 || particleUV.x>.70) return -1;
+    ivec2 base=ivec2(round(origin));
+    if(any(lessThan(base,ivec2(0))) || any(greaterThan(base+32,size))) return -1;
+    const ivec3 lightBlue=ivec3(73,106,203);
+    const ivec3 blue=ivec3(30,74,203);
+    const ivec3 darkBlue=ivec3(1,57,203);
+    if(splashPixel(base+ivec2(9,26),lightBlue) && splashPixel(base+ivec2(12,31),darkBlue)) return 0;
+    if(splashPixel(base+ivec2(9,26),blue)) {
+        if(splashPixel(base+ivec2(19,29),darkBlue)) return 1;
+        if(splashPixel(base+ivec2(7,29),darkBlue)) return 3;
+    }
+    if(splashPixel(base+ivec2(19,24),blue) && splashPixel(base+ivec2(19,25),darkBlue)) return 2;
+    return -1;
+}
+
+// Match the occupied cells in each original 8x8 frame, not individual HD texels.
+bool splashCell(int frame,ivec2 cell) {
+    if(frame==0) return cell==ivec2(2,6) || cell==ivec2(4,6) || cell==ivec2(3,7);
+    if(frame==1) return cell==ivec2(2,6) || cell==ivec2(4,7);
+    if(frame==2) return cell==ivec2(4,6);
+    return cell==ivec2(2,6) || cell==ivec2(2,7);
+}
+#endif
+
+vec4 splashBead(vec2 p,vec2 lm) {
     p.x*=1.28;
     float d2=dot(p,p);
     if(d2>.145) discard;
