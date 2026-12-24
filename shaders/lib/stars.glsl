@@ -14,7 +14,7 @@ vec3 singularity(vec2 uv,vec3 background,float fade) {
     float hot=smoothstep(.65,1.36,d)*(1.-smoothstep(1.38,3.89,d));
     float flow=frameTimeCounter*.18;
     vec2 dir=disk/max(.001,d);
-    float line=.38+.62*noise2(vec2(54.*d+.8*dir.x,5.*dir.y+flow));
+    float line=.38+.62*valueNoise2D(vec2(54.*d+.8*dir.x,5.*dir.y+flow));
     float beam=clamp(.88-.21*p.x,.35,1.48);
     vec3 gas=mix(vec3(1.,.204,.047),vec3(1.9,.91,.42),1.-smoothstep(1.21,2.9,d));
     vec3 light=gas*line*hot*beam*2.6;

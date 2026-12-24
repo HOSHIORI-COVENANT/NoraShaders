@@ -41,14 +41,13 @@ void main() {
         ivec2 size=textureSize(gtexture,0);
         vec2 pixel=atlasUV*vec2(size);
         bool bead=waterSprite(texel);
-#if MC_VERSION >= 260300
-        int frame=faithfulSplashFrame(pixel,size);
+        vec2 particleUV;
+        int frame=faithfulSplashFrame(pixel,size,particleUV);
         if(frame>=0) {
             pixel=particleUV*8.;
             if(!splashCell(frame,ivec2(floor(pixel)))) discard;
             bead=true;
         }
-#endif
         if(bead) {
             initLight();
             scene=splashBead(fract(pixel)-.5,lightUV);

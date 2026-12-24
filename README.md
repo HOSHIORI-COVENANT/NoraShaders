@@ -1,4 +1,4 @@
-# NoraShaders 1.20.3-26.3-v1.5.2-beta.1
+# NoraShaders 1.20.3-26.3-v1.5.2-beta.2
 
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC_BY--NC--SA_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
@@ -23,6 +23,22 @@ NoraShaders is a fantasy-themed shader pack published by **Hoshiori Covenant**.
 ## 更新日志 / Changelog
 
 <!-- 新版本排在最前。每个版本共用一个标题，先写中文日志，再紧跟对应的英文日志。 -->
+
+### v1.5.2-beta.2
+
+**光照与兼容性修复**
+
+1. 修复了针对低版本的游戏中， Faithful 64x 支持无效的bug。
+2. 修复了末地露天水面缺少天空散射和天体高光的问题。
+3. 修复了部分 OpenGL 驱动因函数名冲突而无法编译光影的问题。
+4. 在不支持 `CUSTOM_IMAGES` 的设备上，改用屏幕空间采样为灯光着色。移出画面的光源在此模式下不再参与染色。
+
+**Lighting and compatibility fixes**
+
+1. Fixed a bug that prevented Faithful 64x support from working in older versions of Minecraft.
+2. Restored sky scattering and celestial highlights on exposed water in the End.
+3. Fixed a function name conflict that prevented shaders from compiling on some OpenGL drivers.
+4. On devices without `CUSTOM_IMAGES`, light tinting now uses screen-space samples. Off-screen light sources do not contribute to tinting in this mode.
 
 ### v1.5.2-beta.1
 

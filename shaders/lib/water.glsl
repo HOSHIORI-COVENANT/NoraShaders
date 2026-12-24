@@ -6,7 +6,7 @@
 // projected wavelengths approach a pixel to keep distant water stable.
 vec2 waveSlope(vec2 p,float dist) {
     float time = frameTimeCounter;
-    vec2 bent = p+0.42*vec2(noise2(p*0.68+time*0.12),noise2(p*0.42-time*0.09));
+    vec2 bent = p+0.42*vec2(valueNoise2D(p*0.68+time*0.12),valueNoise2D(p*0.42-time*0.09));
     float mid=1.0-smoothstep(24.0,105.0,dist);
     float fine=1.0-smoothstep(6.0,39.0,dist);
     vec2 s = vec2(0.027,0.013)*cos(dot(bent,vec2(2.15,1.05))+time*1.57)
@@ -16,12 +16,12 @@ vec2 waveSlope(vec2 p,float dist) {
              +vec2(0.008,0.017)*cos(dot(bent,vec2(8.47,18.8))-time*4.62));
     // Small chop travels across the swell. Break its phase locally so no
     // repeating lattice appears over long sun and moon reflections.
-    vec2 q = bent + vec2(noise2(p*2.7-time*0.32),noise2(p*3.8+time*0.24))*0.11;
+    vec2 q = bent + vec2(valueNoise2D(p*2.7-time*0.32),valueNoise2D(p*3.8+time*0.24))*0.11;
     s += fine*(vec2(-0.006,0.004)*cos(dot(q,vec2(-33.1,18.4))+time*5.1)
               +vec2(0.003,0.005)*cos(dot(q,vec2(13.4,46.6))+time*6.37)
               +vec2(0.005,-0.001)*sin(dot(q,vec2(47.3,-9.5))+time*6.81));
-    s += (fine+0.40*mid)*0.019*vec2(noise2(p*5.9+time*0.42)-0.5,
-                                       noise2(p*7.2-time*0.51)-0.5);
+    s += (fine+0.40*mid)*0.019*vec2(valueNoise2D(p*5.9+time*0.42)-0.5,
+                                       valueNoise2D(p*7.2-time*0.51)-0.5);
     float distant=1.0-0.68*smoothstep(19.0,66.0,dist);
     return s*WAVE_STRENGTH*distant*(1.0+0.50*rainStrength);
 }
@@ -81,11 +81,20 @@ vec3 waterSurface(vec3 pos,vec3 face,vec2 lm,vec3 tint) {
     }
     vec3 extinction=vec3(0.42,0.123,0.072)*WATER_DENSITY;
     vec3 transmittance=exp(-extinction*min(path,60.0));
-    float light=sunVisibility(pos,vec3(0,1,0),lm.y,gl_FragCoord.xy);
+    float waterSky=lm.y;
+#ifdef LT_END
+    // The End can report zero skylight even outdoors. Use the same stellar
+    // shadow test as terrain and only fill in missing skylight on exposed water.
+    float light=sunVisibility(pos,vec3(0,1,0),1.,gl_FragCoord.xy);
+    waterSky=max(waterSky,light);
+    if(STAR_POWER<=0.) light=0.; // No caustics without a star.
+#else
+    float light=sunVisibility(pos,vec3(0,1,0),waterSky,gl_FragCoord.xy);
+#endif
 #ifdef LT_OVERWORLD
     if(solarShadow()) light*=opening;
 #endif
-    vec3 waterLight = skylightColor()*lm.y*lm.y+directLight()*light*0.18
+    vec3 waterLight = skylightColor()*waterSky*waterSky+directLight()*light*0.18
                     + vec3(.87,.54,.29)*pow(lm.x,2.6)*LAMP_POWER+0.012;
     vec3 inScatter=vec3(0.013,0.143,0.137)*waterLight*mix(vec3(1.0),tint,0.30);
     if (!below && top && path<12.0) {
@@ -103,7 +112,7 @@ vec3 waterSurface(vec3 pos,vec3 face,vec2 lm,vec3 tint) {
         float glint = 0.65*mix(0.28,1.0,dayAmount());
         color += glint*directLight()*light*ggxLobe(N,V,lightDir,0.117+0.085*rainStrength,vec3(0.02037));
         float foam=1.0-smoothstep(0.01,0.17,originalPath);
-        color += waterLight*foam*smoothstep(0.39,0.75,noise2(plane*5.8+frameTimeCounter*0.37))*0.26;
+        color += waterLight*foam*smoothstep(0.39,0.75,valueNoise2D(plane*5.8+frameTimeCounter*0.37))*0.26;
     }
     return color;
 }

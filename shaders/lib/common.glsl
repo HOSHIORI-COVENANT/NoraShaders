@@ -50,7 +50,7 @@ float hash12(vec2 p) {
     h += dot(h,h.yzx + 33.33);
     return fract((h.x + h.y)*h.z);
 }
-float noise2(vec2 p) {
+float valueNoise2D(vec2 p) {
     vec2 i = floor(p), f = fract(p);
     f = f*f*(3.0-2.0*f);
     return mix(mix(hash12(i), hash12(i+vec2(1,0)), f.x),

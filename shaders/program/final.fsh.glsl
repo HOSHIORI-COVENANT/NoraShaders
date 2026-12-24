@@ -9,10 +9,14 @@ const int colortex4Format = RGBA16F;
 const int colortex5Format = RGBA16F;
 const int colortex6Format = RGBA16F;
 const int colortex7Format = RGBA16F;
-const int colortex8Format = RGBA16F;
 const int shadowcolor0Format = RGBA8;
 */
+#ifdef IRIS_FEATURE_CUSTOM_IMAGES
+/*
+const int colortex8Format = RGBA16F;
+*/
 const float voxelDistance = 48.0;
+#endif
 const vec4 colortex0ClearColor = vec4(0.0, 0.0, 0.0, 0.0);
 const vec4 colortex1ClearColor = vec4(0.0, 0.0, 0.0, 0.0);
 

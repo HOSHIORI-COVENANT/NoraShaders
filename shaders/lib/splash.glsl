@@ -5,8 +5,7 @@ bool waterSprite(vec4 texel) {
         || rgb.rg==ivec2(24,72) || rgb.rg==ivec2(0,54));
 }
 
-#if MC_VERSION >= 260300
-in vec2 particleUV;
+in vec2 splashParity;
 
 bool splashPixel(ivec2 pos,ivec3 rgb) {
     vec4 c=texelFetch(gtexture,pos,0);
@@ -15,14 +14,16 @@ bool splashPixel(ivec2 pos,ivec3 rgb) {
 
 // Faithful 64x Release 16 uses 32x32 splash frames. Match two opaque
 // landmarks per frame, even if the current fragment is transparent.
-int faithfulSplashFrame(vec2 atlasPixel,ivec2 size) {
-    vec2 origin=atlasPixel-particleUV*32.;
-    // Only a 32x32 sprite has a constant origin across the entire quad.
-    // Measure before branching on fragment coordinates.
-    if(any(greaterThan(fwidth(origin),.5*fwidth(particleUV)+.001))) return -1;
+int faithfulSplashFrame(vec2 atlasPixel,ivec2 size,out vec2 particleUV) {
+    // Parity can run backwards on either axis. Only the correct orientation
+    // gives a constant sprite origin across the quad on both axes.
+    vec2 forward=fwidth(atlasPixel-32.*splashParity);
+    vec2 reverse=fwidth(atlasPixel-32.*(1.-splashParity));
+    if(any(greaterThan(min(forward,reverse),.5*fwidth(splashParity)+.001))) return -1;
+    particleUV=mix(splashParity,1.-splashParity,lessThan(reverse,forward));
     // Both the HD artwork and the replacement beads fit in this region.
     if(particleUV.y<.70 || particleUV.x<.15 || particleUV.x>.70) return -1;
-    ivec2 base=ivec2(round(origin));
+    ivec2 base=ivec2(round(atlasPixel-32.*particleUV));
     if(any(lessThan(base,ivec2(0))) || any(greaterThan(base+32,size))) return -1;
     const ivec3 lightBlue=ivec3(73,106,203);
     const ivec3 blue=ivec3(30,74,203);
@@ -43,7 +44,6 @@ bool splashCell(int frame,ivec2 cell) {
     if(frame==2) return cell==ivec2(4,6);
     return cell==ivec2(2,6) || cell==ivec2(2,7);
 }
-#endif
 
 vec4 splashBead(vec2 p,vec2 lm) {
     p.x*=1.28;

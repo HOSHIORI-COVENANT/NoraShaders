@@ -61,8 +61,8 @@ vec3 ltLunarDisk(vec3 dir,float radius,float phaseAngle,bool detailed) {
     float light=z*cos(phaseAngle)-uv.x*sin(phaseAngle);
     float rock=.94;
     if(detailed) {
-        float fine=noise2(uv*23.6+2.7)-.5;
-        float maria=noise2(uv*2.8+7.9)+.34*noise2(uv*6.1)+.15*fine;
+        float fine=valueNoise2D(uv*23.6+2.7)-.5;
+        float maria=valueNoise2D(uv*2.8+7.9)+.34*valueNoise2D(uv*6.1)+.15*fine;
         rock+=.15*fine-.41*smoothstep(.49,.84,maria);
         rock+=lunarBasin(uv,vec2(.33,-.49),.129)+lunarBasin(uv,vec2(-.58,.23),.18)
              +lunarBasin(uv,vec2(-.21,-.61),.086)+lunarBasin(uv,vec2(.53,.21),.074);
