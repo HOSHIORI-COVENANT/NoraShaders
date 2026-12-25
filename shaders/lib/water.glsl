@@ -81,11 +81,20 @@ vec3 waterSurface(vec3 pos,vec3 face,vec2 lm,vec3 tint) {
     }
     vec3 extinction=vec3(0.42,0.123,0.072)*WATER_DENSITY;
     vec3 transmittance=exp(-extinction*min(path,60.0));
-    float light=sunVisibility(pos,vec3(0,1,0),lm.y,gl_FragCoord.xy);
+    float waterSky=lm.y;
+#ifdef LT_END
+    // The End can report zero skylight even outdoors. Use the same stellar
+    // shadow test as terrain and only fill in missing skylight on exposed water.
+    float light=sunVisibility(pos,vec3(0,1,0),1.,gl_FragCoord.xy);
+    waterSky=max(waterSky,light);
+    if(STAR_POWER<=0.) light=0.; // No caustics without a star.
+#else
+    float light=sunVisibility(pos,vec3(0,1,0),waterSky,gl_FragCoord.xy);
+#endif
 #ifdef LT_OVERWORLD
     if(solarShadow()) light*=opening;
 #endif
-    vec3 waterLight = skylightColor()*lm.y*lm.y+directLight()*light*0.18
+    vec3 waterLight = skylightColor()*waterSky*waterSky+directLight()*light*0.18
                     + vec3(.87,.54,.29)*pow(lm.x,2.6)*LAMP_POWER+0.012;
     vec3 inScatter=vec3(0.013,0.143,0.137)*waterLight*mix(vec3(1.0),tint,0.30);
     if (!below && top && path<12.0) {

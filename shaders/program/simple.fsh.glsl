@@ -13,7 +13,7 @@ layout(location=0) out vec4 scene;
 in vec3 weatherView;
 flat in int rainColumn;
 #endif
-#ifdef LT_PARTICLES
+#if defined(LT_PARTICLES) || defined(LT_LEGACY_PARTICLES)
 #include "/lib/splash.glsl"
 #endif
 void main() {
@@ -36,7 +36,7 @@ void main() {
     vec4 c=tint;
 #ifndef LT_BASIC
     vec4 texel=texture(gtexture,atlasUV);
-#ifdef LT_PARTICLES
+#if defined(LT_PARTICLES) || defined(LT_LEGACY_PARTICLES)
     if(rainStrength>.001 && waterSprite(texel)) {
         initLight();
         scene=splashBead(atlasUV,lightUV);

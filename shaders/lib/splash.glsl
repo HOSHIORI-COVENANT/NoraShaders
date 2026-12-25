@@ -1,7 +1,14 @@
+#ifdef LT_LEGACY_PARTICLES
+uniform int renderStage;
+#endif
+
 // Rain and water entry share the splash sprites. Recognise their three
 // untinted colours in the particle atlas, independent of the atlas layout.
 // Keep the particle's trajectory and replace each square with a water bead.
 bool waterSprite(vec4 texel) {
+#ifdef LT_LEGACY_PARTICLES
+    if(renderStage!=MC_RENDER_STAGE_PARTICLES) return false;
+#endif
     ivec3 rgb=ivec3(texel.rgb*255.+.5);
     return texel.a>.99 && rgb.b==204 && (rgb.rg==ivec2(71,106)
         || rgb.rg==ivec2(24,72) || rgb.rg==ivec2(0,54));

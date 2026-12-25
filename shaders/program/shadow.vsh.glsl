@@ -48,7 +48,6 @@ void main() {
         ivec3 cell=ivec3(floor(center+fract(cameraPosition)))+ivec3(32,16,32);
         if(all(greaterThanEqual(cell,ivec3(0))) && all(lessThan(cell,ivec3(64,32,64)))) {
             float weight=material==101?.025:material==119?.05:material==118?.32:1.;
-            if(material==iceCrystal) weight=crystalWeight;
             // Gain belongs in RGB: the spread pass divides out the alpha weight.
             vec3 radiance=lampHue(material)*(material==endRod ? endRodGain : 1.);
             if(isWick(material)) {

@@ -1,4 +1,4 @@
-# NoraShaders 1.18.2-1.20.2-v1.5.0-beta.2
+# NoraShaders 1.18.2-1.20.2-v1.5.0-beta.3
 
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC_BY--NC--SA_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
@@ -23,6 +23,20 @@ NoraShaders is a fantasy-themed shader pack published by **Hoshiori Covenant**.
 ## 更新日志 / Changelog
 
 <!-- 新版本排在最前。每个版本共用一个标题，先写中文日志，再紧跟对应的英文日志。 -->
+
+### v1.5.0-beta.3
+
+**光照与兼容性修复**
+
+1. 修复了 Minecraft 1.19.3 雨天水花粒子未显示为水珠的问题。
+2. 修复了末地露天水面缺少天空散射和天体高光的问题。
+3. 移除了版本适配时，游戏中未使用的冰晶和冰柱渲染代码，这些代码原本应当只用于 Minecraft 26.4。
+
+**Lighting and compatibility fixes**
+
+1. Fixed an issue in Minecraft 1.19.3 that prevented splash particles from appearing as water droplets during rain.
+2. Restored sky scattering and celestial highlights on exposed water in the End.
+3. Removed unused rendering code for ice crystals and icicles left over from the port to older versions. This code was intended only for Minecraft 26.4.
 
 ### v1.5.0-beta.2
 

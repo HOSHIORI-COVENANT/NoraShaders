@@ -13,7 +13,7 @@ void main() {
     if (material == 100 || material == 107 || albedo.a < max(0.12,alphaTestRef)) discard;
     // Shadow-space reflection cache. Reserve the top code for emissive blocks.
     float mask=isLamp(material) ? 1. : 0.;
-    if(material==122 || material==lantern || material==iceCrystal)
+    if(material==122 || material==lantern)
         mask=lampMask(pow(max(albedo.rgb,vec3(0.)),vec3(2.2)),material,lampCoord);
     float energy=mix(.88*incidence,1.,material==101?0.:mask);
     caster=vec4(mix(albedo.rgb,lampHue(material),.5*mask),energy);
