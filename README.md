@@ -31,10 +31,10 @@ NoraShaders is a fantasy-themed shader pack published by **Hoshiori Covenant**.
 1. 修复了末地露天水面在原版天空光为零时缺少天空散射和天体高光的问题。
 2. 关闭天体光照后，水底不再出现焦散光斑。
 
-**End water lighting fixes**
+**Water lighting fixes in the End**
 
-1. Restored sky scattering and celestial highlights on exposed water in the End when vanilla skylight is zero.
-2. Water caustics in the End now disappear when stellar lighting is turned off.
+1. Fixed an issue that caused exposed water in the End to lose sky scattering and celestial highlights when vanilla skylight was zero.
+2. Turning off celestial lighting now also removes caustic patterns from the blocks beneath the water.
 
 ### v1.5.2-beta.1
 
