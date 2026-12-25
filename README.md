@@ -1,4 +1,4 @@
-# NoraShaders 26.4-v1.5.2-beta.1
+# NoraShaders 26.4-v1.5.2-beta.2
 
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC_BY--NC--SA_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
@@ -23,6 +23,18 @@ NoraShaders is a fantasy-themed shader pack published by **Hoshiori Covenant**.
 ## 更新日志 / Changelog
 
 <!-- 新版本排在最前。每个版本共用一个标题，先写中文日志，再紧跟对应的英文日志。 -->
+
+### v1.5.2-beta.2
+
+**末地水体光照修复**
+
+1. 修复了末地露天水面在原版天空光为零时缺少天空散射和天体高光的问题。
+2. 关闭天体光照后，水底不再出现焦散光斑。
+
+**End water lighting fixes**
+
+1. Restored sky scattering and celestial highlights on exposed water in the End when vanilla skylight is zero.
+2. Water caustics in the End now disappear when stellar lighting is turned off.
 
 ### v1.5.2-beta.1
 
@@ -50,7 +62,7 @@ NoraShaders is a fantasy-themed shader pack published by **Hoshiori Covenant**.
 
 **Minecraft 26.4 适配**
 
-1. 为冰晶添加微弱的蓝色光和以及环境渲染。
+1. 为冰晶添加微弱的蓝色光和环境光照效果。
 2. 为脆冰、雕纹浮冰和浮冰砖及其变体添加冰面反射。
 
 **Minecraft 26.4 support**
